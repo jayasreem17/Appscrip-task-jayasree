@@ -1,35 +1,25 @@
-import React from "react";
+"use client";
 
-export const metadata = {
-  title: "Appscrip Product Listing",
-  description: "Browse best products at affordable prices",
-};
+import { useEffect, useState } from "react";
 
-async function getProducts() {
-  const res = await fetch("https://fakestoreapi.com/products");
-  return res.json();
-}
+export default function HomePage() {
+  const [products, setProducts] = useState([]);
 
-export default async function Home() {
-  const products = await getProducts();
+  useEffect(() => {
+    // Fetch products from FakeStoreAPI after page loads
+    fetch("https://fakestoreapi.com/products")
+      .then(res => res.json())
+      .then(data => setProducts(data))
+      .catch(err => console.log(err));
+  }, []);
 
   return (
     <div style={{ padding: "20px" }}>
-      <h1 style={{ textAlign: "center" }}>Product Listing</h1>
-
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(4, 1fr)",
-        gap: "20px"
-      }}>
-        {products.map((product: any) => (
-          <div key={product.id} style={{
-            border: "1px solid #ddd",
-            padding: "10px",
-            textAlign: "center"
-          }}>
-            <img src={product.image} alt={product.title} style={{ height: "150px" }} />
-            <h2 style={{ fontSize: "14px" }}>{product.title}</h2>
+      <h1>Product Listing</h1>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "20px" }}>
+        {products.map(product => (
+          <div key={product.id} style={{ border: "1px solid #ccc", padding: "10px" }}>
+            <h2>{product.title}</h2>
             <p>₹ {product.price}</p>
           </div>
         ))}
